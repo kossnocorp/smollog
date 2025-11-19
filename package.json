@@ -1,0 +1,58 @@
+{
+  "name": "smollog",
+  "version": "0.1.0",
+  "description": "Tiny universal console.log wrapper",
+  "type": "module",
+  "main": "index.cjs",
+  "module": "index.js",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      },
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      }
+    }
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kossnocorp/smollog.git"
+  },
+  "keywords": [
+    "console.log",
+    "logging",
+    "debug"
+  ],
+  "author": "Sasha Koss <koss@nocorp.me>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/kossnocorp/smollog/issues"
+  },
+  "homepage": "https://github.com/kossnocorp/smollog#readme",
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.16.2",
+    "@babel/cli": "^7.24.1",
+    "@babel/core": "^7.24.4",
+    "@babel/plugin-transform-modules-commonjs": "^7.24.1",
+    "@babel/preset-env": "^7.24.4",
+    "@babel/preset-typescript": "^7.24.1",
+    "@parcel/watcher": "^2.4.1",
+    "@swc/core": "^1.4.13",
+    "babel-plugin-replace-import-extension": "^1.1.4",
+    "bytes-iec": "^3.1.1",
+    "glob": "^10.3.12",
+    "minimatch": "^10.0.1",
+    "picocolors": "^1.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.5.4",
+    "vitest": "^1.4.0"
+  },
+  "packageManager": "pnpm@10.22.0+sha512.bf049efe995b28f527fd2b41ae0474ce29186f7edcb3bf545087bd61fbbebb2bf75362d1307fda09c2d288e1e499787ac12d4fcb617a974718a6051f2eee741c"
+}
