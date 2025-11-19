@@ -21,7 +21,7 @@ npm install smollog
 
 ## Usage
 
-Use the `log` object to log messages at different levels and control the verbosity via `log.level`:
+Use the `log` object to log entries at different levels and control the verbosity via `log.level`:
 
 ```ts
 import { log } from "smollog";
@@ -70,35 +70,33 @@ log.error("Even this stays quiet now");
 
 #### Formatting Logs
 
-Customize the emitted messages by overriding `log.wrap`. The wrap function receives the level and original messages and must return the array that will be forwarded to the console method.
+Customize the emitted entries by overriding `log.wrap`. The wrap function receives the level and original entries and must return the array that will be forwarded to the console method.
 
 ```ts
-log.wrap = (level, ...messages) => [
-  `[${new Date().toISOString()}]`,
-  ...messages,
-];
+log.wrap = (level, ...entries) => [`[${new Date().toISOString()}]`, ...entries];
 
 log.warn("Disk space is low");
 // -> [2025-11-19T04:08:12.076Z] Disk space is low
 ```
 
-`log.wrap` is `undefined` by default, which results in messages being forwarded as-is.
+`log.wrap` is `undefined` by default, which results in entries being forwarded as-is.
 
 #### Forwarding to 3rd-Party Tools
 
-You can also use `log.wrap` to forward log messages to your telemetry system:
+You can also use `log.wrap` to forward log entries to your telemetry system:
 
 ```ts
-log.wrap = (level, ...messages) =>
-  telemetrySystem.record({ message: messages.join(""), level });
+log.wrap = (level, ...entries) => {
+  telemetry.record({ entries, level });
+};
 ```
 
-Returning `void` or `undefined` makes `log` use the original messages for logging. You can also combine formatting and forwarding.
+Returning `void` or `undefined` makes `log` use the original entries for logging. You can also combine formatting and forwarding.
 
 ```ts
-log.wrap = (level, ...messages) => {
-  telemetrySystem.record({ message: messages.join(""), level });
-  return [`[${level.toUpperCase()}]`, ...messages];
+log.wrap = (level, ...entries) => {
+  telemetry.record({ entries, level });
+  return [`[${String(level).toUpperCase()}]`, ...entries];
 };
 
 log.warn("Disk space is low");
@@ -110,7 +108,7 @@ log.warn("Disk space is low");
 You can prevent logging altogether by returning `false` from `log.wrap`:
 
 ```ts
-log.wrap = (level, ...messages) => {
+log.wrap = (level, ...entries) => {
   if (level === "info") return false; // Cancel info logs // Proceed with normal logging for other levels
 };
 

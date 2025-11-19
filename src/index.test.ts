@@ -18,6 +18,22 @@ describe("log", () => {
 
     expect(infoSpy).toHaveBeenCalledWith("hello", "world");
   });
+
+  it("allows to pass any values as messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    log("string", 42, true, null, undefined, { key: "value" }, [1, 2, 3]);
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "string",
+      42,
+      true,
+      null,
+      undefined,
+      { key: "value" },
+      [1, 2, 3]
+    );
+  });
 });
 
 describe("log.debug", () => {
@@ -30,6 +46,24 @@ describe("log.debug", () => {
 
     expect(debugSpy).toHaveBeenCalledWith("hello", "world");
   });
+
+  it("allows to pass any values as messages", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+
+    log.level = "debug";
+
+    log.debug("string", 42, true, null, undefined, { key: "value" }, [1, 2, 3]);
+
+    expect(debugSpy).toHaveBeenCalledWith(
+      "string",
+      42,
+      true,
+      null,
+      undefined,
+      { key: "value" },
+      [1, 2, 3]
+    );
+  });
 });
 
 describe("log.info", () => {
@@ -39,6 +73,22 @@ describe("log.info", () => {
     log.info("hello", "world");
 
     expect(infoSpy).toHaveBeenCalledWith("hello", "world");
+  });
+
+  it("allows to pass any values as messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    log.info("string", 42, true, null, undefined, { key: "value" }, [1, 2, 3]);
+
+    expect(infoSpy).toHaveBeenCalledWith(
+      "string",
+      42,
+      true,
+      null,
+      undefined,
+      { key: "value" },
+      [1, 2, 3]
+    );
   });
 });
 
@@ -50,6 +100,24 @@ describe("log.warn", () => {
 
     expect(warnSpy).toHaveBeenCalledWith("hello", "world");
   });
+
+  it("allows to pass any values as messages", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    log.level = "warn";
+
+    log.warn("string", 42, true, null, undefined, { key: "value" }, [1, 2, 3]);
+
+    expect(warnSpy).toHaveBeenCalledWith(
+      "string",
+      42,
+      true,
+      null,
+      undefined,
+      { key: "value" },
+      [1, 2, 3]
+    );
+  });
 });
 
 describe("log.error", () => {
@@ -59,6 +127,24 @@ describe("log.error", () => {
     log.error("hello", "world");
 
     expect(errorSpy).toHaveBeenCalledWith("hello", "world");
+  });
+
+  it("allows to pass any values as messages", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.level = "error";
+
+    log.error("string", 42, true, null, undefined, { key: "value" }, [1, 2, 3]);
+
+    expect(errorSpy).toHaveBeenCalledWith(
+      "string",
+      42,
+      true,
+      null,
+      undefined,
+      { key: "value" },
+      [1, 2, 3]
+    );
   });
 });
 
@@ -169,7 +255,7 @@ describe("log.wrap", () => {
 
     log.wrap = (level, ...messages) => [
       `[${level.toUpperCase()}]`,
-      ...messages.map((message) => message.toUpperCase()),
+      ...messages.map((message) => String(message).toUpperCase()),
     ];
 
     log("formatted", "message");

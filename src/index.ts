@@ -1,15 +1,15 @@
 //#region Types
 
 export interface Smollog {
-  (...messages: string[]): void;
+  (...entries: unknown[]): void;
 
-  debug(...messages: string[]): void;
+  debug(...entries: unknown[]): void;
 
-  info(...messages: string[]): void;
+  info(...entries: unknown[]): void;
 
-  warn(...messages: string[]): void;
+  warn(...entries: unknown[]): void;
 
-  error(...messages: string[]): void;
+  error(...entries: unknown[]): void;
 
   level: Smollog.Level | null;
 
@@ -21,8 +21,8 @@ export namespace Smollog {
 
   export type Wrap = (
     level: Level,
-    ...messages: string[]
-  ) => string[] | undefined | void | false;
+    ...entries: unknown[]
+  ) => unknown[] | undefined | void | false;
 }
 
 //#endregion
@@ -51,8 +51,8 @@ const obj: Smollog = Object.assign(info, {
   level: "info" as const,
 });
 
-function log(level: Smollog.Level, ...messages: string[]): void {
-  let wrapped = obj.wrap?.(level, ...messages) ?? messages;
+function log(level: Smollog.Level, ...entries: unknown[]): void {
+  let wrapped = obj.wrap?.(level, ...entries) ?? entries;
   wrapped &&
     obj.level &&
     levels[level] >= levels[obj.level] &&
