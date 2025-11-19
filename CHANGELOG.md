@@ -8,6 +8,6 @@ This change log follows the format documented in [Keep a CHANGELOG].
 [semantic versioning]: http://semver.org/
 [keep a changelog]: http://keepachangelog.com/
 
-## v0.1.0 - 2025-11-??
+## v0.1.0 - 2025-11-19
 
 Initial version
