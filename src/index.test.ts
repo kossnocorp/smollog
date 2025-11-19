@@ -1,32 +1,227 @@
-import { describe, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { log } from "./index.ts";
 
-describe(log, () => {
-  it.todo("calls console.log with passed messages");
+const originalLevel = log.level;
+const originalFmt = log.wrap;
 
-  describe(log.debug, () => {
-    it.todo("calls console.debug with passed messages");
+afterEach(() => {
+  vi.restoreAllMocks();
+  log.level = originalLevel;
+  log.wrap = originalFmt;
+});
+
+describe("log", () => {
+  it("calls console.info with passed messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    log("hello", "world");
+
+    expect(infoSpy).toHaveBeenCalledWith("hello", "world");
+  });
+});
+
+describe("log.debug", () => {
+  it("calls console.debug with passed messages", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+
+    log.level = "debug";
+
+    log.debug("hello", "world");
+
+    expect(debugSpy).toHaveBeenCalledWith("hello", "world");
+  });
+});
+
+describe("log.info", () => {
+  it("calls console.info with passed messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    log.info("hello", "world");
+
+    expect(infoSpy).toHaveBeenCalledWith("hello", "world");
+  });
+});
+
+describe("log.warn", () => {
+  it("calls console.warn with passed messages", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    log.warn("hello", "world");
+
+    expect(warnSpy).toHaveBeenCalledWith("hello", "world");
+  });
+});
+
+describe("log.error", () => {
+  it("calls console.error with passed messages", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.error("hello", "world");
+
+    expect(errorSpy).toHaveBeenCalledWith("hello", "world");
+  });
+});
+
+describe("log.level", () => {
+  it("allows to set level to error", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.level = "error";
+
+    log.debug("nope");
+    log.info("nope");
+    log.warn("nope");
+    log.error("yup");
+
+    expect(debugSpy).not.toHaveBeenCalled();
+    expect(infoSpy).not.toHaveBeenCalled();
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalledWith("yup");
   });
 
-  describe(log.info, () => {
-    it.todo("calls console.info with passed messages");
+  it("allows to set level to warn", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.level = "warn";
+
+    log.debug("nope");
+    log.info("nope");
+    log.warn("yup");
+    log.error("yup");
+
+    expect(debugSpy).not.toHaveBeenCalled();
+    expect(infoSpy).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith("yup");
+    expect(errorSpy).toHaveBeenCalledWith("yup");
   });
 
-  describe(log.warn, () => {
-    it.todo("calls console.warn with passed messages");
+  it("allows to set level to info", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.level = "info";
+
+    log.debug("nope");
+    log.info("yup");
+    log.warn("yup");
+    log.error("yup");
+
+    expect(debugSpy).not.toHaveBeenCalled();
+    expect(infoSpy).toHaveBeenCalledWith("yup");
+    expect(warnSpy).toHaveBeenCalledWith("yup");
+    expect(errorSpy).toHaveBeenCalledWith("yup");
   });
 
-  describe(log.error, () => {
-    it.todo("calls console.error with passed messages");
+  it("allows to set level to debug", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    log.level = "debug";
+
+    log.debug("yup");
+    log.info("yup");
+    log.warn("yup");
+    log.error("yup");
+
+    expect(debugSpy).toHaveBeenCalledWith("yup");
+    expect(infoSpy).toHaveBeenCalledWith("yup");
+    expect(warnSpy).toHaveBeenCalledWith("yup");
+    expect(errorSpy).toHaveBeenCalledWith("yup");
   });
 
-  describe("log.level", () => {
-    it.todo("controls the logging level");
+  it("allows to silence all logs by setting it to null", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
-    it.todo("allows to silence all logs by setting it to null");
+    log.level = null;
+
+    log.debug("nope");
+    log.info("nope");
+    log.warn("nope");
+    log.error("nope");
+
+    expect(debugSpy).not.toHaveBeenCalled();
+    expect(infoSpy).not.toHaveBeenCalled();
+    expect(warnSpy).not.toHaveBeenCalled();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe("log.wrap", () => {
+  it("is undefined by default", () => {
+    expect(log.wrap).toBeUndefined();
   });
 
-  describe(log.fmt, () => {
-    it.todo("allows to set formatting function for log messages");
+  it("allows to format messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+
+    log.wrap = (level, ...messages) => [
+      `[${level.toUpperCase()}]`,
+      ...messages.map((message) => message.toUpperCase()),
+    ];
+
+    log("formatted", "message");
+
+    expect(infoSpy).toHaveBeenCalledWith("[INFO]", "FORMATTED", "MESSAGE");
+  });
+
+  it("always called despite log level allowing to forward messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const externalSpy = vi.fn();
+
+    log.level = null;
+
+    log.wrap = (level, ...messages) => {
+      externalSpy(level, ...messages);
+      return messages;
+    };
+
+    log("foo", "bar");
+
+    expect(infoSpy).not.toBeCalled();
+    expect(externalSpy).toBeCalledWith("info", "foo", "bar");
+  });
+
+  it("allows to return nothing to use original messages", () => {
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const externalSpy = vi.fn();
+
+    log.wrap = externalSpy;
+
+    log("foo", "bar");
+
+    expect(infoSpy).toBeCalledWith("foo", "bar");
+    expect(externalSpy).toBeCalledWith("info", "foo", "bar");
+  });
+
+  it("is allows to return false to prevent logging", () => {
+    const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+    const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    log.level = "info";
+
+    log.wrap = (level, ...messages) => (level === "info" ? false : undefined);
+
+    log.debug("foo", "bar");
+    log("foo", "bar");
+    log.info("foo", "bar");
+    log.warn("foo", "bar");
+
+    expect(debugSpy).not.toBeCalled();
+    expect(infoSpy).not.toBeCalled();
+    expect(warnSpy).toBeCalledWith("foo", "bar");
   });
 });

@@ -1,7 +1,7 @@
 {
   "name": "smollog",
   "version": "0.1.0",
-  "description": "Tiny universal console.log wrapper",
+  "description": "Universal feature-packed 198B console.log wrapper",
   "type": "module",
   "main": "index.cjs",
   "module": "index.js",
